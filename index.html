@@ -28,9 +28,7 @@
 
 </head>
 
-
 <body>
-
 
 <!-- =====================================================
      LOGIN
@@ -46,13 +44,11 @@
         QR Guest Management
     </p>
 
-
     <input
         type="email"
         id="email"
         placeholder="Email"
     >
-
 
     <input
         type="password"
@@ -60,21 +56,58 @@
         placeholder="Password"
     >
 
+    <button onclick="login()">
+        Login
+    </button>
 
- <button onclick="login()">
-    Login
-</button>
+    <button
+        type="button"
+        onclick="forgotPassword()"
+    >
+        Forgot Password?
+    </button>
 
-<button
-    type="button"
-    onclick="forgotPassword()"
->
-    Forgot Password?
-</button>
+    <p id="login-message"></p>
 
-<p id="login-message"></p>
 </section>
 
+
+<!-- =====================================================
+     PASSWORD RESET
+===================================================== -->
+
+<section
+    id="reset-password-section"
+    class="hidden"
+>
+
+    <h1>
+        Choose a New Password
+    </h1>
+
+    <p>
+        Enter and confirm your new password below.
+    </p>
+
+    <input
+        type="password"
+        id="new-password"
+        placeholder="New Password"
+    >
+
+    <input
+        type="password"
+        id="confirm-password"
+        placeholder="Confirm New Password"
+    >
+
+    <button onclick="updatePassword()">
+        Save New Password
+    </button>
+
+    <p id="reset-message"></p>
+
+</section>
 
 
 <!-- =====================================================
@@ -88,10 +121,7 @@
 
     <div class="container">
 
-
-        <!-- =================================================
-             HEADER
-        ================================================== -->
+        <!-- HEADER -->
 
         <header>
 
@@ -115,7 +145,6 @@
 
             </div>
 
-
             <div class="header-admin">
 
                 <div class="admin-label">
@@ -131,54 +160,32 @@
         </header>
 
 
-
-        <!-- =================================================
-             MAIN NAVIGATION
-        ================================================== -->
+        <!-- MAIN NAVIGATION -->
 
         <nav class="main-navigation">
 
-
-            <button
-                onclick="showPage('generate')"
-            >
+            <button onclick="showPage('generate')">
                 ⌂ Dashboard
             </button>
 
-
-            <button
-                onclick="showPage('scan')"
-            >
+            <button onclick="showPage('scan')">
                 ⌗ Scan QR
             </button>
 
-
-            <button
-                onclick="showPage('qrcodes')"
-            >
+            <button onclick="showPage('qrcodes')">
                 ▦ QR Codes
             </button>
 
-
-            <button
-                onclick="showPage('guests')"
-            >
+            <button onclick="showPage('guests')">
                 ♧ Guests
             </button>
-
 
         </nav>
 
 
-
-        <!-- =================================================
-             STATISTICS
-        ================================================== -->
+        <!-- STATISTICS -->
 
         <div class="stats">
-
-
-            <!-- TOTAL -->
 
             <div class="stat-card">
 
@@ -192,9 +199,6 @@
 
             </div>
 
-
-            <!-- ENTERED -->
-
             <div class="stat-card">
 
                 <span id="entered-guests">
@@ -206,9 +210,6 @@
                 </p>
 
             </div>
-
-
-            <!-- REMAINING -->
 
             <div class="stat-card">
 
@@ -222,18 +223,12 @@
 
             </div>
 
-
         </div>
 
-              
 
-        <!-- =================================================
-             GENERATE QR
-        ================================================== -->
+        <!-- GENERATE QR -->
 
-        <section
-            id="generate-page"
-        >
+        <section id="generate-page">
 
             <h2>
                 Generate Guest QR
@@ -242,24 +237,23 @@
             <p>
                 Create a unique QR code for your guest.
             </p>
-<!-- =================================================
-     QR GENERATION CONTROL
-================================================== -->
 
-<div class="qr-generation-control">
+            <!-- QR GENERATION CONTROL -->
 
-    <span>
-        QR Generation:
-    </span>
+            <div class="qr-generation-control">
 
-    <button
-        id="qr-generation-toggle"
-        onclick="toggleQRGeneration()"
-    >
-        ON
-    </button>
+                <span>
+                    QR Generation:
+                </span>
 
-</div>
+                <button
+                    id="qr-generation-toggle"
+                    onclick="toggleQRGeneration()"
+                >
+                    ON
+                </button>
+
+            </div>
 
             <div class="generate-box">
 
@@ -269,17 +263,13 @@
                     placeholder="Enter guest name"
                 >
 
-
                 <button onclick="createGuest()">
                     Generate QR
                 </button>
 
             </div>
 
-
             <p id="generate-message"></p>
-
-
 
             <!-- GENERATED QR -->
 
@@ -292,9 +282,7 @@
                     QR Code Generated
                 </h3>
 
-
                 <div id="qrcode"></div>
-
 
                 <button onclick="downloadQR()">
                     Download QR
@@ -302,18 +290,15 @@
 
             </div>
 
-
         </section>
 
 
+        <!-- SCAN QR -->
 
-        <!-- =================================================
-             SCAN QR
-        ================================================== -->
-<section
-    id="scan-page"
-    class="hidden"
->
+        <section
+            id="scan-page"
+            class="hidden"
+        >
 
             <h2>
                 Scan QR
@@ -323,13 +308,9 @@
                 Scan a guest QR code to check them in.
             </p>
 
-
             <div id="reader"></div>
 
-
             <div id="scan-result"></div>
-
-
 
             <!-- MANUAL CHECK-IN -->
 
@@ -344,7 +325,6 @@
                     cannot be scanned.
                 </p>
 
-
                 <div class="manual-input-row">
 
                     <input
@@ -354,31 +334,26 @@
                         min="1"
                     >
 
-
                     <button onclick="manualCheckIn()">
                         Check In
                     </button>
 
                 </div>
 
-
                 <div id="manual-result"></div>
 
             </div>
 
-
         </section>
 
 
-
-        <!-- =================================================
-             GUEST LIST
-        ================================================== -->
+        <!-- GUEST LIST -->
 
         <section
-    id="guests-page"
-    class="hidden"
->
+            id="guests-page"
+            class="hidden"
+        >
+
             <h2>
                 Guest List
             </h2>
@@ -387,27 +362,21 @@
                 View all registered guests.
             </p>
 
-
             <button onclick="loadGuests()">
                 Refresh
             </button>
 
-
             <div id="guest-list"></div>
-
 
         </section>
 
 
-
-        <!-- =================================================
-             QR CODES
-        ================================================== -->
+        <!-- QR CODES -->
 
         <section
-    id="qrcodes-page"
-    class="hidden"
->
+            id="qrcodes-page"
+            class="hidden"
+        >
 
             <h2>
                 QR Codes
@@ -416,7 +385,6 @@
             <p>
                 View all generated guest QR codes.
             </p>
-
 
             <div class="qr-search">
 
@@ -428,17 +396,13 @@
 
             </div>
 
-
             <div id="qr-gallery"></div>
 
-
         </section>
-
 
     </div>
 
 </section>
-
 
 
 <!-- =====================================================
@@ -447,7 +411,5 @@
 
 <script src="app.js"></script>
 
-
 </body>
-
 </html>
