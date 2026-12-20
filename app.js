@@ -964,3 +964,104 @@ async function forgotPassword() {
 
     message.textContent = "Password recovery email sent! Check your inbox.";
 }
+
+ 
+// ==========================================
+// PASSWORD RECOVERY
+// ==========================================
+
+// Detect when the admin opens the recovery email link
+supabaseClient.auth.onAuthStateChange((event, session) => {
+
+    if (event === "PASSWORD_RECOVERY") {
+
+        document
+            .getElementById("login-section")
+            .classList.add("hidden");
+
+        document
+            .getElementById("admin-section")
+            .classList.add("hidden");
+
+        document
+            .getElementById("reset-password-section")
+            .classList.remove("hidden");
+
+    }
+
+});
+
+
+// ==========================================
+// SAVE NEW PASSWORD
+// ==========================================
+
+async function updatePassword() {
+
+    const password =
+        document.getElementById("new-password").value;
+
+    const confirmPassword =
+        document.getElementById("confirm-password").value;
+
+    const message =
+        document.getElementById("reset-message");
+
+    if (!password || !confirmPassword) {
+        message.textContent =
+            "Please fill in both password fields.";
+        return;
+    }
+
+    if (password.length < 8) {
+        message.textContent =
+            "Password must be at least 8 characters.";
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        message.textContent =
+            "Passwords do not match.";
+        return;
+    }
+
+    message.textContent = "Updating password...";
+
+    const { error } =
+        await supabaseClient.auth.updateUser({
+            password: password
+        });
+
+    if (error) {
+        message.textContent = error.message;
+        return;
+    }
+
+    message.textContent =
+        "Password updated successfully!";
+
+    const { error: logoutError } =
+        await supabaseClient.auth.signOut();
+
+    if (logoutError) {
+        message.textContent =
+            "Password changed, but please close this page and log in again.";
+        return;
+    }
+
+    document
+        .getElementById("reset-password-section")
+        .classList.add("hidden");
+
+    document
+        .getElementById("login-section")
+        .classList.remove("hidden");
+
+    document.getElementById("password").value = "";
+    document.getElementById("new-password").value = "";
+    document.getElementById("confirm-password").value = "";
+
+    document.getElementById("login-message").textContent =
+        "Password changed! You can now log in.";
+
+}
