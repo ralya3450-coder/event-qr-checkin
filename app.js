@@ -938,3 +938,29 @@ async function loadQRGenerationStatus() {
             ? "ON"
             : "OFF";
 }
+async function forgotPassword() {
+
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("login-message");
+
+    if (!email) {
+        message.textContent = "Please enter your email first.";
+        return;
+    }
+
+    message.textContent = "Sending recovery email...";
+
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(
+        email,
+        {
+            redirectTo: window.location.origin + window.location.pathname
+        }
+    );
+
+    if (error) {
+        message.textContent = error.message;
+        return;
+    }
+
+    message.textContent = "Password recovery email sent! Check your inbox.";
+}
